@@ -1,0 +1,17 @@
+# PlatformIO build artifacts
+.pio/
+.vscode/
+
+# Debug-only ELF + map (kept under firmware/ as .bin only)
+firmware/firmware.elf
+firmware/firmware.map
+
+# Toolchain / IDE
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc

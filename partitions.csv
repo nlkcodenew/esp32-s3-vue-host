@@ -1,0 +1,22 @@
+# ESP32-S3 Vue-After-Free Host — partition table for 16 MB Flash
+#
+# Layout goal:
+#   nvs:      20 KB
+#   otadata:   8 KB
+#   app0:     3 MB   (firmware, generous for future Phase 2+)
+#   app1:     3 MB   (OTA mirror, same size as app0)
+#   spiffs:   9.875 MB (LittleFS payload — Vue assets, diagnostics, logs)
+#   coredump: 64 KB
+#
+# End: 0x1000000 (16 MB). Verified contiguous, no gaps.
+# This partition table is INDEPENDENT from the C3 (jbps4) project.
+# Flashing requires:  esptool.py write_flash 0x8000 partitions.bin
+# alongside the firmware and LittleFS images.
+
+# Name,      Type, SubType,    Offset,    Size,        Flags
+nvs,         data, nvs,        0x9000,    0x5000,
+otadata,     data, ota,        0xe000,    0x2000,
+app0,        app,  ota_0,      0x10000,   0x300000,
+app1,        app,  ota_1,      0x310000,  0x300000,
+spiffs,      data, spiffs,     0x610000,  0x9e0000,
+coredump,    data, coredump,   0xff0000,  0x10000,
